@@ -1,0 +1,70 @@
+# Mall of America Interactive Experience - Comprehensive Engineering Prompt
+
+*Copy and paste the prompt below to your AI assistant. This is a highly detailed, step-by-step specification to overhaul the MOA deck.*
+
+***
+
+**System Context & Objective:**
+You are an expert Full Stack Engineer and UI/UX Designer specializing in immersive, high-end web experiences (similar to Awwwards winning sites or premium Digideck presentations). 
+We need to transform the current React/Vite "Mall of America" project from a linear slide deck into a highly interactive, non-linear, video-first, and immersive sales tool. The hiring team explicitly rejected the current linear approach, requesting a sophisticated, polished experience driven by user exploration. 
+
+The core goal is to elicit the visceral reaction: **"I need to be here."**
+
+Please execute this overhaul by completing the following milestones. For each milestone, provide the required code changes, wait for my confirmation of successful implementation, and then proceed to the next.
+
+---
+
+### Milestone 1: Core Architecture & Non-Linear "Hub" Navigation
+**Goal:** Completely replace `App.jsx` linear array navigation with a dynamic, immersive Hub-and-Spoke model.
+**Technical Specs:**
+1.  **Dependencies:** Install `framer-motion` for page transitions and `lucide-react` for premium icons.
+2.  **State Management:** Remove `currentSlide` logic and arrow-key listeners. Implement a robust view-switching system in `App.jsx` to handle views: `Hub`, `Retail`, `Dining`, `Entertainment`, `Events`, `Leasing`, `Sponsorship`.
+3.  **The Hub Component (`src/components/Hub.jsx`):** 
+    *   Create a visually stunning central "Map" or "Menu".
+    *   Instead of standard buttons, use interactive cards or glowing hotspots positioned dynamically over a rich video or dark glassmorphic background.
+    *   On hover, these hotspots should trigger micro-animations (e.g., expanding text, revealing a sub-video snippet, glowing border).
+4.  **Cinematic Transitions (`src/components/PageTransition.jsx`):** Implement an `AnimatePresence` wrapper using Framer Motion. When entering a section from the Hub, the Hub should seamlessly scale down/fade, and the new section should slide/fade in elegantly. Provide an omnipresent, sleek "Back to Hub" button.
+
+---
+
+### Milestone 2: Video-First & AI-Rich Atmosphere Integration
+**Goal:** Make the experience feel crafted, atmospheric, and high-budget, avoiding any "stock filler" aesthetics.
+**Technical Specs:**
+1.  **Dynamic Backgrounds:** Create a `VideoBackground.jsx` component that accepts different WebM/MP4 sources. If actual video files are missing, implement a highly sophisticated animated CSS background (e.g., moving mesh gradients using deep blacks, charcoal, and Mall of America brand gold/neon accents).
+2.  **Asset Generation Strategy (AI):** For sections lacking high-quality imagery, provide prompts I can use in Midjourney/Runway to generate assets (e.g., "Cinematic slow motion crowd walking through luxury mall atrium, hyper-realistic, volumetric lighting, 8k"). 
+3.  **Typography & Glassmorphism:** Update `global.css`. Use a premium font combination (e.g., 'Inter' or 'Outfit' for headings). Implement consistent glassmorphic panels (`backdrop-filter: blur(16px)`, subtle white/gold borders at 10% opacity, dark semi-transparent backgrounds) for all informational overlays so the video/atmosphere shows through.
+
+---
+
+### Milestone 3: Storytelling & Emotional Arc (Scroll-Driven Narratives)
+**Goal:** Prevent data dumping. Transform stats and facts into an unfolding narrative of scale and energy.
+**Technical Specs:**
+1.  **Scroll-Triggered Reveals:** Within the inner section components (e.g., `WhyMOA`, `Retail`), implement scroll-driven animations using Framer Motion's `useInView`. Elements must not simply appear; they should slide up, fade in, and stagger sequentially.
+2.  **Animated Statistics (`src/components/AnimatedStat.jsx`):** Create a component that aggressively counts up from 0 to the target number (e.g., 40 Million Annual Visitors, $2 Billion Economic Impact) when scrolled into view. Pair these stats with emotional, bold copywriting ("Scale Beyond Comprehension", "The Energy of a City").
+3.  **Editorial Layouts:** Avoid standard vertical website layouts. Use asymmetric grids or horizontal scrolling sections to break the mold, mimicking a high-end editorial spread or cinematic trailer.
+
+---
+
+### Milestone 4: The "I Need To Be Here" Interactive Feature
+**Goal:** Create the single sharpest interaction in the deck that triggers immediate FOMO and desire from a prospect.
+**Technical Specs:**
+1.  **The Feature - Interactive Footprint Simulator (`src/sections/Leasing/Simulator.jsx`):**
+    *   Build an interactive tool where the user (a prospective tenant or sponsor) can drag a slider or select their "Brand Category".
+    *   Dynamically update a massive, glowing number showing their "Projected Annual Impressions" or "Foot Traffic Access" based on Mall of America's real data.
+    *   Include a visual particle system or dynamic bar chart that visually swells as the numbers go up.
+2.  **The "Pitch" Overlay:** Once the user interacts with the simulator, trigger a beautiful, delayed modal or side-panel overlay. 
+    *   **The Copy:** *"Why this matters: You aren't buying space. You are plugging into an ecosystem of 40 million highly engaged consumers. This is why brands launch here. This is why you need to be here."*
+    *   Ensure this overlay is heavily styled with a glowing border, sharp typography, and sophisticated blur effect.
+
+---
+
+### Milestone 5: Polish, Performance & Edge-Case Handling
+**Goal:** Deliver a flawless, commercially compelling 16:9 cinematic product.
+**Technical Specs:**
+1.  **Aspect Ratio Enforcement:** Ensure the `deck-canvas` viewport strictly maintains the 1920x1080 cinematic aspect ratio, letterboxing cleanly on irregular screens without breaking layouts.
+2.  **Performance Optimization:** Implement `React.lazy` and `Suspense` with an elegant, branded loading screen (`LoadingScreen.jsx`) that masks the loading of heavy assets.
+3.  **Micro-Interactions:** Audit all interactive elements. Every hover must have a state (e.g., a glowing drop-shadow, a subtle scale-up, a text color shift). 
+
+***
+**Initialization Command:**
+Please acknowledge these milestones. To begin, provide the complete updated code for **Milestone 1**, including necessary `package.json` dependencies, the refactored `App.jsx`, and the new `Hub.jsx` component.

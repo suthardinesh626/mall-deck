@@ -1,12 +1,12 @@
-// src/App.jsx
 import { Suspense, lazy, useState, useEffect } from 'react';
 import LoadingScreen from './components/LoadingScreen';
 import CustomCursor from './components/CustomCursor';
+import Hub from './components/Hub';
 import { useScrollAnimation } from './hooks/useScrollAnimation';
-import './styles/global.css'; // The original token and global definitions
-import './App.css'; // Slide controller CSS
+import './styles/global.css'; 
+import './App.css'; 
 
-// Lazy-load all original sections
+// Lazy-load sections
 const Hero          = lazy(() => import('./sections/Hero'));
 const WhyMOA        = lazy(() => import('./sections/WhyMOA'));
 const WhyMOAPart2   = lazy(() => import('./sections/WhyMOAPart2'));
@@ -22,11 +22,10 @@ const SponsorshipPart2 = lazy(() => import('./sections/SponsorshipPart2'));
 const Leasing       = lazy(() => import('./sections/Leasing'));
 
 const SLIDES = [
-  Hero, WhyMOA, WhyMOAPart2, Retail, Dining, 
+  Hero, Hub, WhyMOA, WhyMOAPart2, Retail, Dining, 
   Entertainment, EventsPart1, EventsVenues, EventsPart2, SponsorshipPart1, SponsorshipPart2, Leasing
 ];
 
-// Fallback while section code-splits load
 function SectionFallback() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--color-surface)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -49,7 +48,6 @@ export default function App() {
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      // Don't intercept if they are typing in an input (like the Leasing form)
       if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
 
       if (e.key === 'ArrowRight') goNext();
@@ -57,7 +55,7 @@ export default function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [totalSlides]);
 
   useEffect(() => {
     const updateScale = () => {
@@ -75,24 +73,19 @@ export default function App() {
   return (
     <>
       <CustomCursor />
-
       {!loaded && <LoadingScreen onComplete={() => setLoaded(true)} />}
 
-      <div
-        id="deck-viewport"
-        style={{ width: '100vw', height: '100vh', overflow: 'hidden', background: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'fixed', top: 0, left: 0 }}
-      >
-        <div 
-          id="deck-canvas"
-          style={{ width: '1920px', height: '1080px', transform: `scale(${scale})`, position: 'relative', background: 'var(--color-surface)', opacity: loaded ? 1 : 0, transition: 'opacity 0.8s ease 0.2s', overflow: 'hidden' }}
-        >
-          {SLIDES.map((SlideComponent, index) => (
-            <div key={index} className={`slide-container ${index === currentSlide ? 'active' : ''}`}>
-              <Suspense fallback={<SectionFallback />}>
-                <SlideComponent />
-              </Suspense>
-            </div>
-          ))}
+      <div id="deck-viewport" style={{ width: '100vw', height: '100vh', overflow: 'hidden', background: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'fixed', top: 0, left: 0 }}>
+        <div id="deck-canvas" style={{ width: '1920px', height: '1080px', transform: `scale(${scale})`, position: 'relative', background: 'var(--color-surface)', opacity: loaded ? 1 : 0, transition: 'opacity 0.8s ease 0.2s', overflow: 'hidden' }}>
+          {SLIDES.map((SlideComponent, index) => {
+            return (
+              <div key={index} className={`slide-container ${index === currentSlide ? 'active' : ''}`}>
+                <Suspense fallback={<SectionFallback />}>
+                  <SlideComponent setCurrentSlide={setCurrentSlide} />
+                </Suspense>
+              </div>
+            );
+          })}
         </div>
 
         <div className="deck-nav">
@@ -106,6 +99,14 @@ export default function App() {
         </div>
 
         <div className="deck-controls">
+          <button className="deck-btn deck-btn--menu" onClick={() => setCurrentSlide(1)} title="Back to Hub">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </button>
           <button className="deck-btn" onClick={goPrev}>&#8592;</button>
           <button className="deck-btn" onClick={goNext}>&#8594;</button>
         </div>

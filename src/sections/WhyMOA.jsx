@@ -1,19 +1,15 @@
-import StatCounter from '../components/StatCounter';
+import { motion } from 'framer-motion';
+import AnimatedStat from '../components/AnimatedStat';
 import CTAButton from '../components/CTAButton';
 import './WhyMOA.css';
 
-/* ─────────────────────────────────────────────────
-   Why MOA — Data-driven proof section
-   References: Dubai Mall about, Apple "why" pages
-   ───────────────────────────────────────────────── */
-
 const STAT_CARDS = [
   { id: 'visitors',  value: 40,   suffix: 'M+',  label: 'Visitors Annually',        decimals: 0,  delay: 0   },
-  { id: 'sqft',      value: 5.6,  suffix: 'M',   label: 'Square Feet',              decimals: 1,  delay: 80  },
-  { id: 'stores',    value: 520,  suffix: '+',   label: 'Retail Stores',             decimals: 0,  delay: 160 },
-  { id: 'regional',  value: 60,   suffix: '%',   label: 'Visitors from 150+ Miles',  decimals: 0,  delay: 240 },
-  { id: 'sales',     value: 2,    suffix: 'B+',  label: 'Annual Retail Sales',       prefix: '$',  decimals: 0, delay: 320 },
-  { id: 'rides',     value: 27,   suffix: '',    label: 'Rides: Nickelodeon Universe', decimals: 0, delay: 400 },
+  { id: 'sqft',      value: 5.6,  suffix: 'M',   label: 'Square Feet',              decimals: 1,  delay: 0.1 },
+  { id: 'stores',    value: 520,  suffix: '+',   label: 'Retail Stores',             decimals: 0,  delay: 0.2 },
+  { id: 'regional',  value: 60,   suffix: '%',   label: 'Visitors from 150+ Miles',  decimals: 0,  delay: 0.3 },
+  { id: 'sales',     value: 2,    suffix: 'B+',  label: 'Annual Retail Sales',       prefix: '$',  decimals: 0, delay: 0.4 },
+  { id: 'rides',     value: 27,   suffix: '',    label: 'Rides: Nickelodeon Universe', decimals: 0, delay: 0.5 },
 ];
 
 const LOCATION_ITEMS = [
@@ -54,54 +50,49 @@ const LOCATION_ITEMS = [
 export default function WhyMOA() {
   return (
     <section id="why-moa" className="section wmoa">
-      {/* Subtle background treatment */}
       <div className="wmoa__bg" aria-hidden="true">
         <div className="wmoa__bg-glow" />
       </div>
 
-      {/* ── Main two-column layout ── */}
       <div className="wmoa__main section-inner">
-
-        {/* ── Left: Pull quote + paragraph ── */}
         <div className="wmoa__left">
-          <span className="gold-label reveal">Why Mall of America</span>
+          <motion.span 
+            className="gold-label"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            Why Mall of America
+          </motion.span>
 
-          <h2 className="wmoa__headline reveal delay-100">
+          <motion.h2 
+            className="wmoa__headline"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
             Not the largest mall<br />
             in America.<br />
             <em className="wmoa__headline-em">The largest<br />destination.</em>
-          </h2>
+          </motion.h2>
 
-          <div className="wmoa__divider reveal delay-200" aria-hidden="true" />
+          <motion.div 
+            className="wmoa__divider" 
+            aria-hidden="true" 
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          />
 
-          {/* <p className="wmoa__body reveal delay-300">
-            Forty million people come here every year — not because they need
-            something, but because <strong>MOA is the destination</strong>. They
-            plan trips around it. They fly in for it. They stay two days and still
-            don't see everything. No other retail address in North America commands
-            that kind of intentional, invested visitation.
-          </p> */}
-
-          {/* <p className="wmoa__body wmoa__body--secondary reveal delay-400">
-            That means every brand here benefits from a captive, spend-ready audience
-            that chose to be here — a distinction no other mall can claim.
-          </p> */}
-
-          {/* Supporting proof callout */}
-          {/* <div className="wmoa__callout glass-card reveal delay-500">
-            <span className="wmoa__callout-eye">Bigger than the icons</span>
-            <p className="wmoa__callout-text">
-              MOA draws more annual visitors than <strong>Disney World</strong>,
-              the <strong>Grand Canyon</strong>, and <strong>Graceland</strong>{' '}
-              <em>combined</em>.
-            </p>
-          </div> */}
-
-          <div className="wmoa__left-cta reveal delay-500">
+          <motion.div 
+            className="wmoa__left-cta"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+          >
             <CTAButton
               id="whymoa-cta-leasing"
               variant="outline"
-              onClick={() => document.getElementById('retail')?.scrollIntoView({ behavior: 'smooth' })}
               icon={
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                   <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor"
@@ -111,52 +102,57 @@ export default function WhyMOA() {
             >
               Explore Leasing
             </CTAButton>
-          </div>
+          </motion.div>
         </div>
 
-        {/* ── Right: 2×3 stat grid ── */}
         <div className="wmoa__right">
           <div className="wmoa__grid" role="list" aria-label="Mall of America statistics">
             {STAT_CARDS.map((card) => (
-              <article
+              <motion.article
                 key={card.id}
                 id={`wmoa-stat-${card.id}`}
-                className="wmoa__card reveal"
-                style={{ transitionDelay: `${card.delay}ms` }}
+                className="wmoa__card glass-panel"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: card.delay }}
                 role="listitem"
               >
                 <div className="wmoa__card-number">
-                  <StatCounter
+                  <AnimatedStat
                     value={card.value}
                     suffix={card.suffix}
                     prefix={card.prefix || ''}
                     decimals={card.decimals}
-                    duration={2000}
+                    variant="compact"
                   />
                 </div>
                 <p className="wmoa__card-label">{card.label}</p>
-              </article>
+              </motion.article>
             ))}
           </div>
 
-          {/* Additional quick-fact list */}
-          <div className="wmoa__facts reveal" aria-label="Additional facts">
+          <motion.div 
+            className="wmoa__facts" 
+            aria-label="Additional facts"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+          >
             {[
-              { icon: '🏨', text: '1,600 hotel rooms attached (JW Marriott + Radisson Blu)' },
-              { icon: '🍽️', text: '50+ restaurants and dining experiences on-site' },
-              { icon: '💼', text: '30,000 jobs supported directly and indirectly' },
-              { icon: '🎡', text: '7-acre Nickelodeon Universe® Theme Park indoors' },
+              { icon: '🏨', text: '1,600 hotel rooms attached' },
+              { icon: '🍽️', text: '50+ restaurants and dining experiences' },
+              { icon: '💼', text: '30,000 jobs supported directly' },
+              { icon: '🎡', text: '7-acre Theme Park indoors' },
             ].map((fact) => (
               <div key={fact.text} className="wmoa__fact">
                 <span className="wmoa__fact-icon" aria-hidden="true">{fact.icon}</span>
                 <span className="wmoa__fact-text">{fact.text}</span>
               </div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
 
-      {/* ── Location strip ── */}
       <div className="wmoa__location-strip" role="complementary" aria-label="Location highlights">
         {LOCATION_ITEMS.map((item, i) => (
           <div key={item.id} className="wmoa__location-item-wrap">
@@ -168,8 +164,6 @@ export default function WhyMOA() {
           </div>
         ))}
       </div>
-
-
     </section>
   );
 }
