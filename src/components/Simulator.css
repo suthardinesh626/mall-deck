@@ -1,0 +1,152 @@
+.simulator-container {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+}
+
+.simulator-tool {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  position: relative;
+  z-index: 1;
+}
+
+.simulator-slider-wrapper {
+  margin: 1rem 0;
+}
+
+.simulator-slider {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  outline: none;
+  transition: background 0.3s;
+}
+
+.simulator-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  cursor: pointer;
+  box-shadow: 0 0 15px var(--color-gold);
+  transition: transform 0.2s;
+}
+
+.simulator-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.simulator-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.simulator-results {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.simulator-results-label {
+  display: block;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-gold-light);
+  margin-bottom: 0.5rem;
+}
+
+.simulator-results-number {
+  font-family: var(--font-mono);
+  font-size: 4.5rem;
+  font-weight: var(--weight-bold);
+  color: var(--color-white);
+  text-shadow: 0 0 20px rgba(201, 168, 76, 0.4);
+  line-height: 1;
+}
+
+.simulator-heatmap {
+  height: 80px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 4px;
+}
+
+.heatmap-bar {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  transition: all 0.3s ease;
+}
+
+.heatmap-bar.active {
+  box-shadow: 0 -5px 15px rgba(201, 168, 76, 0.3);
+}
+
+/* ── Pitch Overlay ── */
+.pitch-overlay {
+  position: absolute;
+  top: 50px;
+  right: -80px;
+  width: 320px;
+  padding: 2.5rem;
+  background: rgba(10, 10, 15, 0.95); /* Darker for readability */
+  border-color: var(--color-gold);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 30px rgba(201, 168, 76, 0.15);
+  z-index: 10;
+}
+
+.pitch-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.pitch-close:hover {
+  color: var(--color-white);
+}
+
+.pitch-title {
+  color: var(--color-gold);
+  font-size: 1.5rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.pitch-copy {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.pitch-highlight {
+  font-size: 1.25rem;
+  font-weight: var(--weight-bold);
+  color: var(--color-white);
+  line-height: 1.4;
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-gold);
+}

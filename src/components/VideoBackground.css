@@ -46,16 +46,27 @@
   background-position: center;
   background-repeat: no-repeat;
 }
-/* ── Pure CSS gradient fallback (no src / no poster) ── */
+/* ── Pure CSS animated mesh gradient fallback ── */
 .vb__fallback {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-      ellipse 120% 80% at 50% 30%,
-      rgba(40, 32, 10, 0.9) 0%,
-      rgba(10, 10, 10, 1) 70%
-    ),
-    linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+  background-color: #050505;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(201, 168, 76, 0.15), transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(40, 40, 45, 0.6), transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(15, 15, 20, 0.8), transparent 50%);
+  animation: bgPulse 12s ease-in-out infinite alternate;
+}
+
+@keyframes bgPulse {
+  0% {
+    background-position: 0% 0%, 0% 0%, 0% 0%;
+    transform: scale(1);
+  }
+  100% {
+    background-position: 5% 5%, -5% 5%, 0% -5%;
+    transform: scale(1.05);
+  }
 }
 /* ── Overlay gradient — darkens bottom more (cinematic look) ── */
 .vb__overlay {

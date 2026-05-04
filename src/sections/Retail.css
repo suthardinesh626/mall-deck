@@ -1,163 +1,97 @@
-/* ============================================================
-   RETAIL SECTION
-   ============================================================ */
-
 .retail {
-  background: var(--color-surface);
+  height: 1080px;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  padding: var(--space-5xl) 0;
-  gap: var(--space-3xl);
-  overflow: hidden; /* Prevent horizontal scrollbar on the whole section due to marquee */
+  justify-content: center;
+  position: relative;
+  background: var(--color-surface);
+  overflow: hidden;
 }
 
 .retail__header {
-  text-align: center;
+  padding: 0 8rem;
+  margin-bottom: 2rem;
 }
 
-/* ── Marquee ── */
+.retail__header h2 {
+  margin-top: 1rem;
+}
+
 .retail__marquee-container {
-  width: 100vw;
+  width: 100%;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.02);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  padding: var(--space-md) 0;
-  position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-  white-space: nowrap;
+  background: rgba(201, 168, 76, 0.1);
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(201, 168, 76, 0.2);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+  margin-bottom: 4rem;
 }
 
 .retail__marquee {
-  display: inline-flex;
-  animation: scrollMarquee 40s linear infinite;
+  display: flex;
+  gap: 4rem;
+  animation: marquee 20s linear infinite;
+  width: max-content;
 }
 
 .retail__marquee-item {
-  font-family: var(--font-display);
-  font-size: var(--text-2xl);
-  font-weight: var(--weight-bold);
-  color: var(--color-text-muted);
-  padding: 0 var(--space-2xl);
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  color: var(--color-gold);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
-@keyframes scrollMarquee {
-  0%   { transform: translateX(0); }
-  /* Translate by half the width since we duplicated the array items */
-  100% { transform: translateX(-50%); } 
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-/* ── Horizontal Scroll ── */
 .retail__scroll-container {
   width: 100%;
+  padding: 0 8rem;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 0 var(--space-2xl) var(--space-2xl);
-  /* Hide scrollbar */
-  scrollbar-width: none; 
-  -ms-overflow-style: none;
+  padding-bottom: 2rem; /* space for scrollbar */
 }
+
+/* Custom Scrollbar for Retail */
 .retail__scroll-container::-webkit-scrollbar {
-  display: none;
+  height: 8px;
+}
+.retail__scroll-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+.retail__scroll-container::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 4px;
 }
 
 .retail__scroll-track {
-  display: inline-flex;
-  gap: var(--space-xl);
-  padding-right: var(--space-2xl); /* ensure spacing at end of scroll */
-  /* This ensures the cards don't shrink */
-  min-width: min-content; 
+  display: flex;
+  gap: 2rem;
+  width: max-content;
 }
 
 .retail__card {
-  width: min(80vw, 400px); /* Responsive width but maxes out */
-  min-height: 280px;
-  padding: var(--space-2xl);
+  width: 450px;
+  padding: 3rem 2.5rem;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  gap: var(--space-md);
-  flex-shrink: 0;
-  white-space: normal; /* Override the container's nowrap if we use it, but here it's flex */
-  scroll-snap-align: start;
+  gap: 1.5rem;
 }
 
 .retail__card-title {
-  font-family: var(--font-display);
-  font-size: var(--text-2xl);
+  font-size: 2rem;
+  margin: 0;
   font-weight: var(--weight-bold);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.05em;
 }
 
 .retail__card-body {
-  font-size: var(--text-base);
-  color: var(--color-text-secondary);
+  font-size: 1.1rem;
   line-height: 1.6;
-}
-
-.retail__card-action {
-  margin-top: auto;
-}
-
-.retail__card-link {
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  color: var(--color-gold);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  transition: color var(--transition-fast);
-}
-
-.retail__card-link:hover {
-  color: var(--color-gold-light);
-}
-
-/* ── CTA Card ── */
-.retail__cta-card {
-  background: linear-gradient(135deg, var(--color-gold-dark) 0%, var(--color-gold) 50%, var(--color-gold-light) 100%);
-  border-radius: var(--radius-lg);
-  padding: var(--space-4xl) var(--space-2xl);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-md);
-  box-shadow: 0 20px 40px rgba(201, 168, 76, 0.2);
-}
-
-.retail__cta-headline {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: var(--weight-bold);
-  color: var(--color-black);
-  letter-spacing: -0.02em;
-}
-
-.retail__cta-sub {
-  font-size: var(--text-lg);
-  color: rgba(0, 0, 0, 0.8);
-  font-weight: var(--weight-medium);
-  margin-bottom: var(--space-md);
-}
-
-/* Specific override for CTA button inside this card if needed, but primary variant is already black on gold. 
-   Wait, standard primary is gold. We need a black button here for contrast, or the default primary is okay if it's meant to be gold? 
-   Requirements said: "Button: 'REQUEST LEASING INFO' (black text on gold)". Wait, if the background is gold, a gold button will disappear!
-   Let's make a custom class styling for this button specifically to ensure it's black. */
-.retail__cta-btn {
-  background: var(--color-black) !important;
-  color: var(--color-gold) !important;
-}
-
-.retail__cta-btn::before {
-  background: var(--color-surface-2) !important;
-}
-.retail__cta-btn:hover {
-   color: var(--color-gold-light) !important;
+  opacity: 0.8;
+  margin: 0;
 }

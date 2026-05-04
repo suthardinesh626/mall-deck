@@ -1,228 +1,84 @@
-/* ============================================================
-   LEASING SECTION
-   ============================================================ */
-
 .leasing {
-  background: var(--color-surface-2);
   display: flex;
-  flex-direction: column;
-  padding: var(--space-5xl) 0;
-  gap: var(--space-4xl);
-}
-
-.leasing__header {
-  text-align: center;
-}
-
-.leasing__headline {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 6vw, 4rem); /* was 2.5rem min — too large for small phones */
-  font-weight: var(--weight-bold);
-  line-height: 1.15;
-  letter-spacing: -0.01em;             /* reduced — wide tracking causes overflow */
-  margin-top: var(--space-sm);
-  word-break: break-word;              /* prevents long words from blowing out */
-  overflow-wrap: break-word;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 100vh;
 }
 
 .leasing__layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-4xl);
-  align-items: stretch; /* Both columns match the tallest one — no overflow */
-}
-
-/* ── 1. Dynamic Content Panel (Left) ── */
-.leasing__content-col {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2xl);
-}
-
-.leasing__tabs {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
-
-.leasing__tab {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: var(--color-text-secondary);
-  padding: 1.25rem var(--space-xl);
-  font-family: var(--font-sans);
-  font-size: var(--text-base);
-  font-weight: var(--weight-semibold);
-  letter-spacing: 0.1em;
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  text-align: left;
-}
-
-.leasing__tab:hover {
-  background: rgba(255,255,255,0.02);
-  color: var(--color-white);
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-.leasing__tab--active {
-  background: rgba(201, 168, 76, 0.1);
-  border-color: var(--color-gold);
-  color: var(--color-gold);
-}
-
-.leasing__tab--active:hover {
-  background: rgba(201, 168, 76, 0.15);
-  color: var(--color-gold-light);
-  border-color: var(--color-gold-light);
-}
-
-/* Panel */
-.leasing__panel {
-  padding: var(--space-3xl);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xl);
-  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6rem;
   width: 100%;
+  position: relative;
+  z-index: 2;
+  padding-top: 4rem; /* Offset for header/nav */
 }
 
-.leasing__panel-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.1rem, 4vw, var(--text-2xl)); /* was fixed text-2xl */
-  font-weight: var(--weight-bold);
-  letter-spacing: 0.03em;             /* was 0.05em — too wide on small screens */
-  word-break: break-word;
+.leasing__simulator-col {
+  flex: 1;
+  max-width: 650px;
 }
 
-.leasing__panel-desc {
-  font-size: var(--text-lg);
-  color: var(--color-white);
-  font-weight: var(--weight-medium);
-  line-height: 1.4;
-  padding-bottom: var(--space-md);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.leasing__panel-stats {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.leasing__panel-stat {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  line-height: 1.5;
-}
-
-.leasing__stat-icon {
-  color: var(--color-gold);
-  font-size: 14px;
-  margin-top: 3px;
-}
-
-.leasing__stat-label {
-  font-weight: var(--weight-bold);
-  color: var(--color-white);
-  text-transform: uppercase;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-}
-
-.leasing__stat-value {
-  color: var(--color-text-secondary);
-  font-size: var(--text-sm);
-}
-
-.leasing__panel-action {
-  padding-top: var(--space-lg);
-  border-top: 1px solid rgba(255,255,255,0.08);
-}
-
-.leasing__panel-btn {
-  width: 100%;
-}
-
-
-/* ── 2. Contact Form (Right) ── */
 .leasing__form-col {
-  /* Stretch to match left column height — no sticky which caused overflow */
-  position: static;
-  display: flex;
-  flex-direction: column;
+  flex: 0 0 450px;
 }
 
 .leasing__form-card {
-  background: #050505; /* Deep luxury dark */
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-lg);
-  padding: var(--space-3xl);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  padding: 3rem;
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl);
-  flex: 1; /* Fill the height of the grid cell */
+  gap: 1.5rem;
 }
 
 .leasing__form-title {
-  font-family: var(--font-display);
-  font-size: var(--text-2xl);
+  font-size: 2rem;
+  margin: 0;
   color: var(--color-white);
-  font-weight: var(--weight-bold);
 }
 
 .leasing__form-sub {
-  font-size: var(--text-sm);
   color: var(--color-text-secondary);
+  margin: 0 0 1rem 0;
 }
 
 .leasing__form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: 1.25rem;
 }
 
 .leasing__form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-md);
+  display: flex;
+  gap: 1rem;
 }
 
-.leasing__input, 
-.leasing__select {
+.leasing__input,
+.leasing__select,
+.leasing__textarea {
   width: 100%;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: var(--radius-sm);
-  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--color-white);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-sm);
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  transition: border-color var(--transition-fast), background var(--transition-fast);
-}
-
-.leasing__input::placeholder {
-  color: var(--color-text-muted);
+  font-size: 1rem;
+  transition: var(--transition-fast);
 }
 
 .leasing__input:focus,
-.leasing__select:focus {
+.leasing__select:focus,
+.leasing__textarea:focus {
   outline: none;
   border-color: var(--color-gold);
-  background: rgba(255,255,255,0.05);
-}
-
-/* Fix dropdown colors */
-.leasing__select {
-  appearance: none;
-  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .leasing__select option {
-  background: var(--color-black);
+  background: var(--color-surface);
   color: var(--color-white);
 }
 
@@ -231,105 +87,14 @@
 }
 
 .leasing__submit-btn {
-  background: linear-gradient(135deg, var(--color-gold-dark) 0%, var(--color-gold) 50%, var(--color-gold-light) 100%);
-  color: var(--color-black);
-  border: none;
-  border-radius: var(--radius-full);
-  padding: 1.25rem 2rem;
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  cursor: pointer;
-  margin-top: var(--space-lg);
-  transition: transform var(--transition-fast), filter var(--transition-fast);
-}
-
-.leasing__submit-btn:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.1);
+  margin-top: 1rem;
+  width: 100%;
+  justify-content: center;
 }
 
 .leasing__form-note {
-  font-size: 11px;
+  font-size: 0.85rem;
   color: var(--color-text-muted);
   text-align: center;
-  margin-top: var(--space-sm);
-}
-
-/* ── Responsive ── */
-@media (max-width: 1024px) {
-  .leasing__layout {
-    grid-template-columns: 1fr;
-  }
-  .leasing__form-col {
-    position: static;
-  }
-  .leasing__tabs {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-  .leasing__tab {
-    flex: 1 1 auto;
-    text-align: center;
-    font-size: var(--text-sm);
-  }
-}
-
-@media (max-width: 768px) {
-  .leasing {
-    padding: var(--space-3xl) 0;
-  }
-  .leasing__headline {
-    font-size: clamp(2rem, 8vw, 2.5rem);
-  }
-  .leasing__layout {
-    gap: var(--space-2xl);
-  }
-  .leasing__tabs {
-    flex-direction: column;
-  }
-  .leasing__stat-label {
-    letter-spacing: 0.04em;   /* was 0.1em — collapses multi-word labels on tiny screens */
-  }
-   .leasing__form-title {
-    font-size: clamp(1.2rem, 5vw, var(--text-2xl));
-    word-break: break-word;
-  }
-
-  .leasing__tab {
-    letter-spacing: 0.04em;   /* was inherited wide tracking, wraps badly on 320px screens */
-  }
-
-  .leasing__tab {
-    width: 100%;
-    text-align: center;
-    padding: 1rem;
-  }
-  .leasing__panel {
-    padding: var(--space-xl);
-    min-height: auto;
-  }
-  .leasing__form-card {
-    padding: var(--space-xl);
-  }
-  .leasing__form-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 480px) {
-  .leasing {
-    padding: var(--space-2xl) 0;
-  }
-  .leasing__panel {
-    padding: var(--space-lg);
-  }
-  .leasing__form-card {
-    padding: var(--space-lg);
-  }
-  .leasing__headline {
-    font-size: clamp(1.75rem, 8vw, 2.25rem);
-  }
+  margin: 0;
 }

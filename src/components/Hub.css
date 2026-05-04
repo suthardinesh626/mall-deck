@@ -1,0 +1,163 @@
+/* ============================================================
+   HUB — Main menu slide
+   Container must match the 1920×1080 deck-canvas exactly.
+   Never use vw/vh here — those are relative to the browser 
+   window, not the scaled canvas.
+   ============================================================ */
+
+.hub-container {
+  width: 1920px;
+  height: 1080px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface, #0f0f11);
+  color: var(--color-text-main, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Animated gradient background ─── */
+.hub-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hub-gradient-mesh {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 15% 25%, rgba(200, 160, 90, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(50, 80, 200, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(201, 168, 76, 0.04) 0%, transparent 60%);
+  animation: pulseMesh 15s ease-in-out infinite alternate;
+}
+
+@keyframes pulseMesh {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+/* ─── Content wrapper ─── */
+.hub-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1760px;
+  padding: 0 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ─── Header ─── */
+.hub-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hub-header h1 {
+  font-size: 3.5rem;      /* was 5rem — scaled down to fit */
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  margin: 0;
+  color: var(--color-gold, #cda776);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.hub-header p {
+  font-size: 1.2rem;
+  font-weight: 300;
+  opacity: 0.75;
+  margin: 0;
+}
+
+/* ─── 7-card grid: 4 + 3 row layout ─── */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: 20px;
+}
+
+/*
+  Last row has only 3 items (indices 4-6).
+  Centre them by spanning the last 3 cards across the middle cols.
+  We do this with :nth-child targeting.
+*/
+.hub-card:nth-child(5) { grid-column: 1 / 2; }
+.hub-card:nth-child(6) { grid-column: 2 / 3; }
+.hub-card:nth-child(7) { grid-column: 3 / 4; }
+
+/* ─── Card ─── */
+.hub-card {
+  position: relative;
+  background: rgba(25, 25, 30, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 28px 24px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hub-card:hover {
+  border-color: rgba(205, 167, 118, 0.6);
+  box-shadow: 0 12px 32px rgba(205, 167, 118, 0.15);
+  transform: translateY(-4px) scale(1.015);
+}
+
+/* ─── Icon ─── */
+.hub-card-icon {
+  color: var(--color-gold, #cda776);
+  opacity: 0.85;
+  flex-shrink: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hub-card:hover .hub-card-icon {
+  opacity: 1;
+}
+
+/* ─── Typography ─── */
+.hub-card h3 {
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hub-card p {
+  font-size: 0.95rem;
+  opacity: 0.6;
+  margin: 0;
+  font-weight: 300;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Glow overlay ─── */
+.hub-card-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(205, 167, 118, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.hub-card:hover .hub-card-glow {
+  opacity: 1;
+}

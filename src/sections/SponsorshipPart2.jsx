@@ -1,5 +1,4 @@
-// src/sections/SponsorshipPart2.jsx
-import React from 'react';
+import { motion } from 'framer-motion';
 import './Sponsorship.css';
 
 import imgMajorAutoBrand from '../image/Major_Auto_Brand.png';
@@ -14,24 +13,60 @@ const GALLERY = [
 
 export default function SponsorshipPart2() {
   return (
-    <section id="sponsors2" className="section spons" style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
-      <div className="section-inner spons__gallery-wrap reveal" style={{ width: '100%', padding: '0 2rem' }}>
-        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-           <h2 className="display-title"><span className="text-gold">Sponsorship</span> Activations</h2>
-           <p className="body-text">Don't just launch a product. Create a movement.</p>
-        </div>
+    <section
+      id="sponsors2"
+      className="section spons"
+      style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}
+    >
+      <div className="section-inner spons__gallery-wrap" style={{ width: '100%', padding: '0 2rem' }}>
+
+        <motion.div
+          style={{ textAlign: 'center', marginBottom: '4rem' }}
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+        >
+          <h2 className="display-title"><span className="text-gold">Sponsorship</span> Activations</h2>
+          <p className="body-text">Don't just launch a product. Create a movement.</p>
+        </motion.div>
+
         <div className="spons__gallery" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '3rem' }}>
           {GALLERY.map((item, i) => (
-            <div key={i} className="spons__gallery-card glass-card" style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', padding: 0 }}>
-              <div className="spons__gallery-img-wrapper" style={{ height: '300px' }}><img src={item.img} alt={item.brand} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
+            <motion.div
+              key={i}
+              className="spons__gallery-card glass-card"
+              style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', padding: 0 }}
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 + i * 0.15 }}
+              whileHover={{ y: -6, boxShadow: '0 16px 40px rgba(201,168,76,0.18)' }}
+            >
+              <div className="spons__gallery-img-wrapper" style={{ height: '300px', overflow: 'hidden' }}>
+                <motion.img
+                  src={item.img}
+                  alt={item.brand}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  whileHover={{ scale: 1.06 }}
+                  transition={{ duration: 0.5 }}
+                />
+              </div>
               <div className="spons__gallery-info" style={{ padding: '2rem' }}>
                 <h4 className="spons__gallery-brand" style={{ fontSize: '1.6rem', marginBottom: '0.8rem' }}>{item.brand}</h4>
                 <p className="spons__gallery-desc" style={{ color: '#ccc', marginBottom: '1.5rem', fontSize: '1.1rem' }}>{item.desc}</p>
-                <div className="spons__gallery-stats" style={{ color: 'var(--color-gold)', fontWeight: 'bold', fontSize: '1.1rem' }}>{item.stats}</div>
+                <motion.div
+                  className="spons__gallery-stats"
+                  style={{ color: 'var(--color-gold)', fontWeight: 'bold', fontSize: '1.1rem' }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.4 + i * 0.12 }}
+                >
+                  {item.stats}
+                </motion.div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
+
       </div>
     </section>
   );
