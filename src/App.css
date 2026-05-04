@@ -137,3 +137,13 @@
 .deck-btn--menu:hover {
   background: rgba(201, 168, 76, 0.2);
 }
+
+.deck-btn--home {
+  background: rgba(201, 168, 76, 0.1);
+  border-color: rgba(201, 168, 76, 0.4);
+  color: var(--color-gold);
+}
+
+.deck-btn--home:hover {
+  background: rgba(201, 168, 76, 0.2);
+}

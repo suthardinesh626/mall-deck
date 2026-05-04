@@ -151,6 +151,12 @@ export default function App() {
         </div>
 
         <div className="deck-controls">
+          <button className="deck-btn deck-btn--home" onClick={() => setCurrentSlide(0)} title="Restart from beginning">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 12L12 3l9 9" />
+              <path d="M9 21V12h6v9" />
+            </svg>
+          </button>
           <button className="deck-btn deck-btn--menu" onClick={() => setCurrentSlide(1)} title="Back to Hub">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <rect x="3" y="3" width="7" height="7"></rect>
