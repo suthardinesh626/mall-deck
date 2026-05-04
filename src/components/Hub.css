@@ -1,8 +1,6 @@
 /* ============================================================
    HUB — Main menu slide
-   Container must match the 1920×1080 deck-canvas exactly.
-   Never use vw/vh here — those are relative to the browser 
-   window, not the scaled canvas.
+   1920×1080 fixed canvas. No vw/vh units.
    ============================================================ */
 
 .hub-container {
@@ -17,7 +15,6 @@
   justify-content: center;
 }
 
-/* ─── Animated gradient background ─── */
 .hub-background {
   position: absolute;
   inset: 0;
@@ -40,7 +37,6 @@
   100% { transform: scale(1.08); }
 }
 
-/* ─── Content wrapper ─── */
 .hub-content {
   position: relative;
   z-index: 1;
@@ -49,18 +45,17 @@
   padding: 0 80px;
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 40px;
 }
 
-/* ─── Header ─── */
 .hub-header {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .hub-header h1 {
-  font-size: 3.5rem;      /* was 5rem — scaled down to fit */
+  font-size: 3.2rem;
   font-weight: 300;
   letter-spacing: 0.15em;
   margin: 0;
@@ -70,25 +65,20 @@
 }
 
 .hub-header p {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 300;
   opacity: 0.75;
   margin: 0;
+  line-height: 1.5;
 }
 
-/* ─── 7-card grid: 4 + 3 row layout ─── */
+/* ─── Grid: 4 + 3 ─── */
 .hub-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: auto auto;
-  gap: 20px;
+  gap: 18px;
 }
 
-/*
-  Last row has only 3 items (indices 4-6).
-  Centre them by spanning the last 3 cards across the middle cols.
-  We do this with :nth-child targeting.
-*/
 .hub-card:nth-child(5) { grid-column: 1 / 2; }
 .hub-card:nth-child(6) { grid-column: 2 / 3; }
 .hub-card:nth-child(7) { grid-column: 3 / 4; }
@@ -101,19 +91,31 @@
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 14px;
-  padding: 28px 24px;
+  padding: 24px 22px;
   cursor: pointer;
   overflow: hidden;
   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
 
 .hub-card:hover {
   border-color: rgba(205, 167, 118, 0.6);
   box-shadow: 0 12px 32px rgba(205, 167, 118, 0.15);
   transform: translateY(-4px) scale(1.015);
+}
+
+/* ─── Chapter number ─── */
+.hub-card-chapter {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: rgba(201, 168, 76, 0.35);
+  text-transform: uppercase;
 }
 
 /* ─── Icon ─── */
@@ -130,7 +132,7 @@
 
 /* ─── Typography ─── */
 .hub-card h3 {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   margin: 0;
   font-weight: 500;
   white-space: nowrap;
@@ -139,25 +141,35 @@
 }
 
 .hub-card p {
-  font-size: 0.95rem;
-  opacity: 0.6;
+  font-size: 0.9rem;
+  opacity: 0.55;
   margin: 0;
   font-weight: 300;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-/* ─── Glow overlay ─── */
+/* ─── Story tagline ─── */
+.hub-card-story {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-gold, #cda776);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.3s ease;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+}
+
+.hub-card:hover .hub-card-story {
+  opacity: 0.8;
+  transform: translateY(0);
+}
+
+/* ─── Mouse-tracking glow ─── */
 .hub-card-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(205, 167, 118, 0.1) 0%, transparent 70%);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
-}
-
-.hub-card:hover .hub-card-glow {
-  opacity: 1;
+  border-radius: inherit;
 }

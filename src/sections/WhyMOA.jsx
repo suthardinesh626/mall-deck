@@ -47,7 +47,7 @@ const LOCATION_ITEMS = [
   },
 ];
 
-export default function WhyMOA() {
+export default function WhyMOA({ setCurrentSlide }) {
   return (
     <section id="why-moa" className="section wmoa">
       <div className="wmoa__bg" aria-hidden="true">
@@ -93,6 +93,7 @@ export default function WhyMOA() {
             <CTAButton
               id="whymoa-cta-leasing"
               variant="outline"
+              onClick={() => setCurrentSlide && setCurrentSlide(17)}
               icon={
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                   <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor"
