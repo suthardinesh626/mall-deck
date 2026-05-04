@@ -40,7 +40,7 @@ const ATTRACTIONS = [
   }
 ];
 
-export default function Entertainment() {
+export default function Entertainment({ setCurrentSlide }) {
   return (
     <section id="entertainment" className="section ent">
 
@@ -117,7 +117,7 @@ export default function Entertainment() {
       >
         <div className="ent__cta-container">
           <h3 className="ent__cta-headline">Become the destination your audience can't stop talking about.</h3>
-          <CTAButton variant="outline" className="ent__cta-btn">
+          <CTAButton variant="outline" className="ent__cta-btn" onClick={() => setCurrentSlide && setCurrentSlide(14)}>
             Sponsorship Inquiry
           </CTAButton>
         </div>

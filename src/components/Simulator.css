@@ -5,17 +5,61 @@
 }
 
 .simulator-tool {
-  padding: 3rem;
+  padding: 2.5rem;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.5rem;
   box-shadow: 0 20px 40px rgba(0,0,0,0.5);
   position: relative;
   z-index: 1;
 }
 
+/* ── Brand category dropdown ── */
+.simulator-category {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.simulator-category-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-gold-light);
+  font-weight: 600;
+}
+
+.simulator-select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.3s;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23c9a84c' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+
+.simulator-select:hover,
+.simulator-select:focus {
+  border-color: var(--color-gold);
+  outline: none;
+}
+
+.simulator-select option {
+  background: #1a1a1f;
+  color: #fff;
+}
+
+/* ── Slider ── */
 .simulator-slider-wrapper {
-  margin: 1rem 0;
+  margin: 0.5rem 0;
 }
 
 .simulator-slider {
@@ -48,45 +92,83 @@
 .simulator-labels {
   display: flex;
   justify-content: space-between;
-  margin-top: 0.75rem;
-  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
   color: var(--color-text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
+/* ── Results ── */
 .simulator-results {
   text-align: center;
-  margin-top: 1rem;
 }
 
 .simulator-results-label {
   display: block;
-  font-size: 1rem;
+  font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--color-gold-light);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.3rem;
 }
 
 .simulator-results-number {
   font-family: var(--font-mono);
-  font-size: 4.5rem;
+  font-size: 3.5rem;
   font-weight: var(--weight-bold);
   color: var(--color-white);
   text-shadow: 0 0 20px rgba(201, 168, 76, 0.4);
   line-height: 1;
 }
 
+/* ── Revenue estimate ── */
+.simulator-revenue {
+  text-align: center;
+  padding: 1rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.simulator-revenue-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(201, 168, 76, 0.6);
+  margin-bottom: 0.3rem;
+}
+
+.simulator-revenue-number {
+  font-family: var(--font-mono);
+  font-size: 2.2rem;
+  font-weight: var(--weight-bold);
+  color: var(--color-gold);
+  line-height: 1;
+}
+
+.simulator-revenue-suffix {
+  font-size: 1rem;
+  font-weight: 400;
+  opacity: 0.5;
+  margin-left: 4px;
+}
+
+.simulator-revenue-note {
+  display: block;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.3);
+  margin-top: 0.3rem;
+}
+
+/* ── Heatmap ── */
 .simulator-heatmap {
-  height: 80px;
+  height: 60px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 4px;
-  margin-top: 1rem;
+  gap: 3px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding-bottom: 4px;
+  padding-bottom: 3px;
 }
 
 .heatmap-bar {
@@ -102,11 +184,11 @@
 /* ── Pitch Overlay ── */
 .pitch-overlay {
   position: absolute;
-  top: 50px;
+  top: 30px;
   right: -80px;
-  width: 320px;
-  padding: 2.5rem;
-  background: rgba(10, 10, 15, 0.95); /* Darker for readability */
+  width: 310px;
+  padding: 2rem;
+  background: rgba(10, 10, 15, 0.95);
   border-color: var(--color-gold);
   box-shadow: 0 30px 60px rgba(0,0,0,0.8), 0 0 30px rgba(201, 168, 76, 0.15);
   z-index: 10;
@@ -114,8 +196,8 @@
 
 .pitch-close {
   position: absolute;
-  top: 15px;
-  right: 15px;
+  top: 12px;
+  right: 12px;
   background: none;
   border: none;
   color: var(--color-text-secondary);
@@ -129,24 +211,71 @@
 
 .pitch-title {
   color: var(--color-gold);
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   margin-top: 0;
-  margin-bottom: 1rem;
+  margin-bottom: 0.8rem;
 }
 
 .pitch-copy {
-  font-size: 1.1rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.5;
   color: var(--color-text-primary);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.pitch-stat {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  background: rgba(201, 168, 76, 0.08);
+  border-radius: 8px;
+  border: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+.pitch-stat strong {
+  color: var(--color-gold);
+  font-size: 1.3em;
 }
 
 .pitch-highlight {
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   font-weight: var(--weight-bold);
   color: var(--color-white);
   line-height: 1.4;
   margin: 0;
   padding-left: 1rem;
   border-left: 2px solid var(--color-gold);
+}
+
+/* ── Annotation ── */
+.simulator-annotation {
+  margin-top: 1.5rem;
+  padding: 1.2rem;
+  background: rgba(201, 168, 76, 0.05);
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  border-radius: 10px;
+}
+
+.simulator-annotation-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-gold);
+  margin-bottom: 0.5rem;
+}
+
+.simulator-annotation-text {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0;
+}
+
+.simulator-annotation-text em {
+  color: var(--color-white);
+  font-style: normal;
+  font-weight: 600;
 }

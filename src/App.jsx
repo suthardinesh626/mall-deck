@@ -2,9 +2,10 @@ import { Suspense, lazy, useState, useEffect } from 'react';
 import LoadingScreen from './components/LoadingScreen';
 import CustomCursor from './components/CustomCursor';
 import Hub from './components/Hub';
+import ChapterTransition from './components/ChapterTransition';
 import { useScrollAnimation } from './hooks/useScrollAnimation';
-import './styles/global.css'; 
-import './App.css'; 
+import './styles/global.css';
+import './App.css';
 
 // Lazy-load sections
 const Hero          = lazy(() => import('./sections/Hero'));
@@ -21,9 +22,55 @@ const SponsorshipPart1 = lazy(() => import('./sections/SponsorshipPart1'));
 const SponsorshipPart2 = lazy(() => import('./sections/SponsorshipPart2'));
 const Leasing       = lazy(() => import('./sections/Leasing'));
 
+// Chapter transition factory
+const chapter = (line1, line2, ch) => {
+  return function ChapterSlide() {
+    return <ChapterTransition line1={line1} line2={line2} chapter={ch} />;
+  };
+};
+
+// Narrative arc: Hero → Hub → chapters with interstitials
 const SLIDES = [
-  Hero, Hub, WhyMOA, WhyMOAPart2, Retail, Dining, 
-  Entertainment, EventsPart1, EventsVenues, EventsPart2, SponsorshipPart1, SponsorshipPart2, Leasing
+  // 0: Opening
+  Hero,
+  // 1: Hub menu
+  Hub,
+  // 2: Chapter I — The Scale
+  chapter("This is not a mall.", "It's America's greatest destination.", "Chapter I — The Scale"),
+  // 3-4: Why MOA
+  WhyMOA,
+  WhyMOAPart2,
+  // 5: Chapter II — The Energy
+  chapter("You've seen the scale.", "Now feel the energy.", "Chapter II — The Energy"),
+  // 6-7: Retail & Dining
+  Retail,
+  Dining,
+  // 8: Chapter III — The Experience
+  chapter("This isn't a mall.", "It's a stage.", "Chapter III — The Experience"),
+  // 9-12: Entertainment & Events
+  Entertainment,
+  EventsPart1,
+  EventsVenues,
+  EventsPart2,
+  // 13: Chapter IV — The Ecosystem
+  chapter("From audience to ecosystem.", "Where brands become movements.", "Chapter IV — The Ecosystem"),
+  // 14-15: Sponsorship
+  SponsorshipPart1,
+  SponsorshipPart2,
+  // 16: Chapter V — The Opportunity
+  chapter("Now imagine your brand here.", "This is where it starts.", "Chapter V — The Opportunity"),
+  // 17: Leasing
+  Leasing,
+];
+
+// Labels for nav dots (short)
+const SLIDE_LABELS = [
+  'Intro', 'Menu',
+  '—', 'Why MOA', 'Regional',
+  '—', 'Retail', 'Dining',
+  '—', 'Entertainment', 'Events', 'Venues', 'Gallery',
+  '—', 'Sponsorship', 'Activations',
+  '—', 'Leasing',
 ];
 
 function SectionFallback() {
@@ -48,8 +95,7 @@ export default function App() {
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
-
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
       if (e.key === 'ArrowRight') goNext();
       if (e.key === 'ArrowLeft') goPrev();
     };
@@ -77,25 +123,31 @@ export default function App() {
 
       <div id="deck-viewport" style={{ width: '100vw', height: '100vh', overflow: 'hidden', background: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'fixed', top: 0, left: 0 }}>
         <div id="deck-canvas" style={{ width: '1920px', height: '1080px', transform: `scale(${scale})`, position: 'relative', background: 'var(--color-surface)', opacity: loaded ? 1 : 0, transition: 'opacity 0.8s ease 0.2s', overflow: 'hidden' }}>
-          {SLIDES.map((SlideComponent, index) => {
-            return (
-              <div key={index} className={`slide-container ${index === currentSlide ? 'active' : ''}`}>
-                <Suspense fallback={<SectionFallback />}>
-                  <SlideComponent setCurrentSlide={setCurrentSlide} />
-                </Suspense>
-              </div>
-            );
-          })}
+          {SLIDES.map((SlideComponent, index) => (
+            <div key={index} className={`slide-container ${index === currentSlide ? 'active' : ''}`}>
+              <Suspense fallback={<SectionFallback />}>
+                <SlideComponent setCurrentSlide={setCurrentSlide} />
+              </Suspense>
+            </div>
+          ))}
         </div>
 
+        {/* Labeled nav dots */}
         <div className="deck-nav">
           {SLIDES.map((_, i) => (
-            <div 
-              key={i} 
-              className={`deck-nav-dot ${i === currentSlide ? 'active' : ''}`}
+            <div
+              key={i}
+              className={`deck-nav-dot ${i === currentSlide ? 'active' : ''} ${SLIDE_LABELS[i] === '—' ? 'deck-nav-dot--chapter' : ''}`}
               onClick={() => setCurrentSlide(i)}
-            />
+            >
+              <span className="deck-nav-label">{SLIDE_LABELS[i] || ''}</span>
+            </div>
           ))}
+        </div>
+
+        {/* Slide counter + controls */}
+        <div className="deck-slide-counter">
+          {String(currentSlide + 1).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
         </div>
 
         <div className="deck-controls">

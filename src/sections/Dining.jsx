@@ -11,7 +11,7 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.7, delay, ease: [0.25, 0.46, 0.45, 0.94] },
 });
 
-export default function Dining() {
+export default function Dining({ setCurrentSlide }) {
   return (
     <section id="dining" className="section dining">
       <div className="section-inner dining__layout">

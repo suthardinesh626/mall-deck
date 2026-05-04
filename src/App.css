@@ -4,12 +4,12 @@
   position: absolute;
   top: 0;
   left: 0;
-  display: block; 
+  display: block;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition: opacity 0.8s ease-in-out, visibility 0.8s;
-  overflow: hidden; 
+  overflow: hidden;
 }
 
 .slide-container.active {
@@ -19,6 +19,7 @@
   z-index: 10;
 }
 
+/* ─── Nav dots with labels ─── */
 .deck-nav {
   position: fixed;
   right: 2rem;
@@ -26,7 +27,7 @@
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   z-index: 9999;
 }
 
@@ -38,6 +39,7 @@
   transition: all 0.3s ease;
   cursor: pointer;
   border: 1px solid transparent;
+  position: relative;
 }
 
 .deck-nav-dot.active {
@@ -46,6 +48,56 @@
   transform: scale(1.5);
 }
 
+/* Chapter dots are just tiny dashes */
+.deck-nav-dot--chapter {
+  width: 6px;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(201, 168, 76, 0.3);
+}
+
+.deck-nav-dot--chapter.active {
+  background: var(--color-gold);
+  transform: scaleX(2.5);
+  border-color: transparent;
+}
+
+/* Label that appears on hover */
+.deck-nav-label {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.deck-nav-dot:hover .deck-nav-label,
+.deck-nav-dot.active .deck-nav-label {
+  opacity: 1;
+}
+
+/* ─── Slide counter ─── */
+.deck-slide-counter {
+  position: fixed;
+  bottom: 2.5rem;
+  left: 2.5rem;
+  z-index: 9999;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ─── Controls ─── */
 .deck-controls {
   position: fixed;
   bottom: 2rem;
@@ -56,7 +108,7 @@
 }
 
 .deck-btn {
-  background: rgba(20,20,20, 0.8);
+  background: rgba(20, 20, 20, 0.8);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: white;
